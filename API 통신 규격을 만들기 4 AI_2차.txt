@@ -1,0 +1,309 @@
+*. SPT PC -> 데이터 서버 ( 공정 시작 정보 전송)
+  {
+ "ppid ": "SPUTTER_OES_RECIPE,
+ "ppid_version ": " 260225_0001",
+ "eqp_id": "A3SPT29G",
+ "Layer02": "BP01",
+ "glass_id": "G20260225_001",
+ "start_ts": "2026-02-27T19:15:30.123+09:00", 
+ }
+
+*. SPT PC -> 데이터 서버 ( 장비 상태 정보 전송)
+{ "msg_type": "EQUIPMENT_STATUS_EVENT",
+  "event_id": "EVT-20260508-0002",
+  "eqp_id": "A3SPT29G",
+  "timestamp": "2026-05-08T09:05:00+09:00",
+  "event_type": "PLASMA_ON",
+  "detail": { "description": "플라즈마 방전 시작" }
+  // event_type: GLASS_IN | GLASS_OUT |
+  //   PLASMA_ON | PLASMA_OFF | ALARM | PM_READY }
+
+* 데이터 서버 -> 생기원edge( 장비 상태 정보 전송)
+{ "msg_type": "EQUIPMENT_STATUS_EVENT",
+  "event_id": "EVT-20260508-0002",
+  "eqp_id": "A3SPT29G",
+  "timestamp": "2026-05-08T09:05:00+09:00",
+  "event_type": "PLASMA_ON",
+  "detail": { "description": "플라즈마 방전 시작" }
+  // event_type: GLASS_IN | GLASS_OUT |
+  //   PLASMA_ON | PLASMA_OFF | ALARM | PM_READY }
+
+*. 데이터 서버 -> 센서 PC ( 공정 시작 정보 전송)
+  {
+ "ppid ": "SPUTTER_OES_RECIPE,
+ "ppid_version ": " 260225_0001",
+ "eqp_id": "A3SPT29G",
+ "Layer02": "BP01",
+ "glass_id": "G20260225_001",
+ "start_ts": "2026-02-27T19:15:30.123+09:00", 
+ }
+
+*. SPT PC -> 데이터 서버 ( 공정 종료 정보 전송)
+{ "msg_type": "PROCESS_END",
+  "event_id": "EVT-20260508-0001",
+  "glass_id": "G20260508_001",
+  "start_ts": "2026-05-08T09:00:00+09:00",
+  "end_ts": "2026-05-08T09:30:00+09:00",
+  "process_result": "SUCCESS"
+  // SUCCESS | FAIL | ABORT }
+
+*. 데이터 서버 -> 생기원edge ( 공정 종료 정보 전송)
+  "event_id": "EVT-20260508-0001",
+  "glass_id": "G20260508_001",
+  "start_ts": "2026-05-08T09:00:00+09:00",
+  "end_ts": "2026-05-08T09:30:00+09:00",
+  "process_result": "SUCCESS"
+  // SUCCESS | FAIL | ABORT }
+
+*. 생기원edge -> 데이터 서버 ( SVID 목록 조회 요청)
+{
+ “svid_list ＂: [“10000” , “10001” ]
+}
+
+*. 데이터서버 -> 생기원edge ( SV 상세정보 응답 )
+{
+ “server_time” : “2026-04-08T11:11:13.339039+09:00”,
+ “data” : [
+  {
+    "svid": "10000",
+     "sv_name": "TC01_UNIT_STATE",
+     "unit": "-",
+     "start_value": 0, 
+     "end_value": 5,
+     "cur_value": 3,
+     "module_id": null,
+     "description": "UNIT_STATE(0:Resume,1:Pause)"
+  },
+  {
+     "svid": "10001",
+     "sv_name": "TC01_MODULE_STATE",
+     "unit": "-",
+     "start_value": 0,
+     "end_value": 2,
+     "cur_value": 3,
+     "module_id": null,
+     "description": "MODULE_STATE(0:Maint,1:Semi,2:Auto)“
+   }
+  ]
+ }
+
+*. SPT PC -> 데이터 서버 ( 공정중 실시간 데이터 전송)
+{
+  “Layer02” : “BP01”,
+  "ppid": "SPUTTER_OES_RECIPE",
+  "eqp_id": "A3SPT29G",
+  "timestamp": "2026-03-03T15:50:00+09:00",
+  "svid_info": [
+    {"svid":"10000","value":0.01},
+    {"svid":"10001","value":62}
+  ]
+}
+
+*. 데이터 서버->생기원edge ( 공정중 실시간 데이터 전송)
+{
+  “Layer02” : “BP01”,
+  "ppid": "SPUTTER_OES_RECIPE",
+  "eqp_id": "A3SPT29G",
+  "timestamp": "2026-03-03T15:50:00+09:00",
+  "svid_info": [
+    {"svid":"10000","value":0.01},
+    {"svid":"10001","value":62}
+  ]
+}
+
+*. SPT PC -> 데이터 서버 ( 공정 미진행중 실시간 데이터 전송)
+{
+ “Layer01” : “BP01”,
+ "ppid": null,
+ "eqp_id": "A3SPT29G",
+ "timestamp": "2026-03-03T15:50:00+09:00",
+ "svid_info": [
+   {"svid":"10000","value":0.010},
+   {"svid":"10001","value":62}
+]
+}
+
+*. 데이터 서버->생기원edge ( 공정 미진행중 실시간 데이터 전송)
+{
+ “Layer01” : “BP01”,
+ "ppid": null,
+ "eqp_id": "A3SPT29G",
+ "timestamp": "2026-03-03T15:50:00+09:00",
+ "svid_info": [
+   {"svid":"10000","value":0.010},
+   {"svid":"10001","value":62}
+]
+}
+
+*. 센서PC -> 데이터서버 ( 공정중 OES 데이터 전송)
+{
+  "Layer01": "BP01",
+  "ppid": "SPUTTER_OES_RECIPE",
+  "eqp_id": ”xxx",
+  "timestamp": "2026-03-03T15:50:00+09:00",
+  "sample_time": "00000100", //1초 간격 수집, ("00000000" → 데이터 전송 종료)
+  "svid_info": [
+    {"svid": "30000", "value": …},
+    {"svid": "30010", "value": …},
+    {"svid": ”…", "value": …},
+    {"svid": "30050", "value": …}
+  }
+*. 데이터서버 -> 생기원edge ( 공정중 OES 데이터 전송)
+{
+  "Layer01": "BP01",
+  "ppid": "SPUTTER_OES_RECIPE",
+  "eqp_id": ”xxx",
+  "timestamp": "2026-03-03T15:50:00+09:00",
+  "sample_time": "00000100", //1초 간격 수집, ("00000000" → 데이터 전송 종료)
+  "svid_info": [
+    {"svid": "30000", "value": …},
+    {"svid": "30010", "value": …},
+    {"svid": ”…", "value": …},
+    {"svid": "30050", "value": …}
+  }
+
+*. 센서PC->데이터 서버 ( 공정 미진행중 진동데이터 전송)
+{ 
+        ”svid_list”:[“60008”, “60009”, “60010”, “60011”] // (진동 센서값 관련 SV)
+        “destination”:“VIB”
+        ”sample_time”:”hhmmsscc” // (현재 요청 시간, 펌프 가동 시작 시점)  < “00010000＂ >  1분 간격     
+                    요청  : <＂00000000＂> 전달 종료 (펌프 가동 끝 시점
+        “sample_interval”:”00000200” //2초 동안 수집
+ }
+
+*. 생기원edge -> 데이터 서버 ( SV기준값 조회 요청)
+{ 데이터 포맷은 알아서 정리해 주세요 }
+
+*. 데이터 서버 -> 생기원 edge (svid 기준값 응답 )
+{
+  “svid” : 60001,
+  “threshold": {
+       “lower＂ : 0.50,
+       “upper＂ : 1.50
+    }
+}
+
+*. 생기원 edge -> 데이터 서버 ( 임계치 초과 알람 전송 )
+{ 
+   "msg_type":"ALARM"
+   "eqp_id":"A3SPT29G“ // (펌프 ID?)
+   "module_id":"VIB"
+   "Destination":"PC03"
+   "alarm_code":"6001"
+   "alarm_level":"WARNING“ // (MODERATE(6000), WARNING(6001), DANGER(6002) 중 하나)
+   "alarm_time":"2026-02-27T19:1915:30.123+09:00"
+   "alarm_msg":"진동센서 연동 Data 상향추세로 점검 필요“ // (“진동 레벨 정상”, "진동센서 연동 Data 상향추세로 점검 필요“, "진동 레벨 이상으로 펌프 중지 및 점검 필요“ )
+}
+
+* 데이터 서버 -> SPT PC ( 임계치 초과 알람 전송 )
+{ 
+   "msg_type":"ALARM"
+   "eqp_id":"A3SPT29G“ // (펌프 ID?)
+   "module_id":"VIB"
+   "Destination":"PC03"
+   "alarm_code":"6001"
+   "alarm_level":"WARNING“ // (MODERATE(6000), WARNING(6001), DANGER(6002) 중 하나)
+   "alarm_time":"2026-02-27T19:1915:30.123+09:00"
+   "alarm_msg":"진동센서 연동 Data 상향추세로 점검 필요“ // (“진동 레벨 정상”, "진동센서 연동 Data 상향추세로 점검 필요“, "진동 레벨 이상으로 펌프 중지 및 점검 필요“ )
+}
+
+*. 생기원 edge -> 데이터 서버 ( 다음 공정 최적 레시피 전송 )
+{
+"event_id": "EVT-20260317-0001",
+"event_type": "PROCESS_START",
+"glass_id": "G2024-0317-001",
+"ppid": "SPT_RECIPE_A01",
+"ppid_version": "v1.2",
+"start_ts": "2026-03-17T09:00:00.000Z",
+"end_ts": "",
+"recipe_sv": [
+  {"svid": "10001", "value": 300},
+  {"svid": "10002", "value": 0.3},
+  {"svid": "10003", "value": “Ar”}
+]
+}
+
+*. 데이터 서버 -> SPT PC ( 다음 공정 최적 레시피 전송 )
+{
+"event_id": "EVT-20260317-0001",
+"event_type": "PROCESS_START",
+"glass_id": "G2024-0317-001",
+"ppid": "SPT_RECIPE_A01",
+"ppid_version": "v1.2",
+"start_ts": "2026-03-17T09:00:00.000Z",
+"end_ts": "",
+"recipe_sv": [
+  {"svid": "10001", "value": 300},
+  {"svid": "10002", "value": 0.3},
+  {"svid": "10003", "value": “Ar”}
+]
+}
+
+*. 생기원 edge -> 데이터 서버 ( 예지보전 정보 전송 )
+{ "msg_type": "PREDICTIVE_MAINTENANCE",
+  "alarm_id": "PM-ALM-20260508-001",
+  "module_id": "VIB",
+  "alarm_level": "WARNING",
+  "alarm_msg": "진동센서 Data 상향추세 점검 필요",
+  "condition_type": "SINGLE",
+  "conditions": [
+    { "svid": "60011", "operator": ">",
+      "threshold": 1.50, "current_value": 1.87 }
+  ] }
+// 알람 레벨: MODERATE / WARNING / DANGER }
+
+*. 데이터 서버 -> SPT PC (  예지보전 정보 전송 )
+{ "msg_type": "PREDICTIVE_MAINTENANCE",
+  "alarm_id": "PM-ALM-20260508-001",
+  "module_id": "VIB",
+  "alarm_level": "WARNING",
+  "alarm_msg": "진동센서 Data 상향추세 점검 필요",
+  "condition_type": "SINGLE",
+  "conditions": [
+    { "svid": "60011", "operator": ">",
+      "threshold": 1.50, "current_value": 1.87 }
+  ] }
+// 알람 레벨: MODERATE / WARNING / DANGER }
+
+*엘립소메타PC -> 데이터 서버 ( 박막품질 데이터 전송)
+{ "msg_type": "FILM_QUALITY_DATA",
+  "measurement_id": "ELP-20260508-0001",
+  "eqp_id": "A3SPT29G",
+  "glass_id": "G20260508_001",
+  "ppid": "SPUTTER_OES_RECIPE",
+  "measured_ts": "2026-05-08T09:35:00+09:00",
+  "measurements": [
+    { "point_id": "P01",
+      "position": { "x": 100, "y": 200, "unit": "mm" },
+      "thickness": { "value": 152.3, "unit": "nm" },
+      "refractive_index": { "n": 2.31, "k": 0.12 },
+      "uniformity": { "value": 98.5, "unit": "%" }
+    }
+  ],
+  "summary": {
+    "avg_thickness": 152.1,
+    "thickness_stddev": 0.35,
+    "pass_fail": "PASS" } }
+
+* 데이터 서버 -> 생기원 edge  ( 박막품질 데이터 전송)
+{ "msg_type": "FILM_QUALITY_DATA",
+  "measurement_id": "ELP-20260508-0001",
+  "eqp_id": "A3SPT29G",
+  "glass_id": "G20260508_001",
+  "ppid": "SPUTTER_OES_RECIPE",
+  "measured_ts": "2026-05-08T09:35:00+09:00",
+  "measurements": [
+    { "point_id": "P01",
+      "position": { "x": 100, "y": 200, "unit": "mm" },
+      "thickness": { "value": 152.3, "unit": "nm" },
+      "refractive_index": { "n": 2.31, "k": 0.12 },
+      "uniformity": { "value": 98.5, "unit": "%" }
+    }
+  ],
+  "summary": {
+    "avg_thickness": 152.1,
+    "thickness_stddev": 0.35,
+    "pass_fail": "PASS" } }
+
+rkr첨부한 내용을 기준으로 각 노드간의 데이터 흐름과 데이터 규격을 처음부터 다시 정리해줘. 그리고 각 노드간의 간격을 넓혀서 UI 화면 전체가 (1920*1080) 에 알맞게 배치해줘
+
